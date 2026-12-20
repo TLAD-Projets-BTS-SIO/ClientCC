@@ -1,79 +1,31 @@
-# Classe Client - Crédit-Céleste
+# ClientCC
 
-## Vue d'ensemble
+ClientCC is the C# class library used by [Crédit Céleste](https://github.com/TLAD-Projets-BTS-SIO/CreditCeleste) to represent a garage customer. The `Client` class belongs to the `CreditCeleste` namespace.
 
-La classe **Client** gère les informations des clients du garage, notamment leur civilité, nom, et prénom. Elle permet de créer des objets **Client** avec différents niveaux de détails selon les constructeurs, et offre des méthodes pour accéder et modifier ces informations.
+## Build the library
 
-## Attributs
+1. Open `ClientCC.sln` in Visual Studio on Windows with the .NET desktop development workload and the .NET Framework 4.7.2 targeting pack.
+2. Select **Debug** and build the solution. The output is `ClientCC/bin/Debug/ClientCC.dll`.
+3. To use it with Crédit Céleste, keep this checkout in a folder named `ClientCC` next to the application checkout. The library has no executable entry point.
 
-- **civClient** : Civilité du client (ex. : "Mr", "Mme").
-- **nomClient** : Nom de famille du client.
-- **prenomClient** : Prénom du client.
+## Verify the public API
 
-## Constructeurs
-
-1. **Client()** : Initialise un client avec des valeurs par défaut ("Mr", "Soares", "Daniels").
-   ```csharp
-   Client client = new Client();
-   ```
-
-2. **Client(string civClient)** : Initialise un client avec une civilité spécifiée, et des valeurs par défaut pour le nom et le prénom.
-   ```csharp
-   Client client = new Client("Mme");
-   ```
-
-3. **Client(string civClient, string nomClient)** : Initialise un client avec une civilité et un nom spécifiés, et un prénom par défaut.
-   ```csharp
-   Client client = new Client("Mr", "Dupont");
-   ```
-
-4. **Client(string civClient, string nomClient, string prenomClient)** : Initialise un client avec une civilité, un nom, et un prénom spécifiés.
-   ```csharp
-   Client client = new Client("Mme", "Martin", "Julie");
-   ```
-
-## Méthodes
-
-1. **setClient(string civClient, string nomClient, string prenomClient)** : Permet de mettre à jour les informations d'un client.
-   ```csharp
-   client.setClient("Mr", "Durand", "Paul");
-   ```
-
-2. **getCivClient()** : Retourne la civilité du client.
-   ```csharp
-   string civilite = client.getCivClient();
-   ```
-
-3. **getNomClient()** : Retourne le nom de famille du client.
-   ```csharp
-   string nom = client.getNomClient();
-   ```
-
-4. **getPrenomClient()** : Retourne le prénom du client.
-   ```csharp
-   string prenom = client.getPrenomClient();
-   ```
-
-## Exemple d'utilisation
+Reference the DLL from a .NET Framework 4.7.2 console project. Place this example inside `Main`.
 
 ```csharp
-// Création d'un client avec le constructeur par défaut
-Client client1 = new Client();
-
-// Création d'un client avec une civilité personnalisée
-Client client2 = new Client("Mme");
-
-// Création d'un client avec une civilité et un nom
-Client client3 = new Client("Mr", "Dupont");
-
-// Création d'un client avec toutes les informations
-Client client4 = new Client("Mme", "Martin", "Julie");
-
-// Mise à jour des informations d'un client
-client4.setClient("Mr", "Durand", "Paul");
-
-// Récupération des informations du client
-string civ = client4.getCivClient();
-string nom = client4.getNomClient();
-string prenom = client4.getPrenomClient();
+var client = new CreditCeleste.Client(42, "Ms", "Martin", "Julie");
+client.setClient("Ms", "Durand", "Julie");
+System.Console.WriteLine(client.getIDClient());
+System.Console.WriteLine(client.getInfoClients());
 ```
+
+Expected output
+
+```text
+42
+Ms Durand Julie
+```
+
+The four-argument constructor assigns the customer number. `setClient` updates the title, last name and first name while keeping that number. Read individual fields with `getCivClient()`, `getNomClient()` and `getPrenomClient()`.
+
+See [Client.cs](ClientCC/Client.cs) for the other constructors and their sample defaults.
